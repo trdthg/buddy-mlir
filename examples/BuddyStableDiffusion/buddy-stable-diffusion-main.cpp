@@ -13,10 +13,10 @@
 // limitations under the License.
 //
 //===----------------------------------------------------------------------===//
-#include <buddy/Core/Container.h>
-#include <buddy/DIP/ImgContainer.h>
-#include <buddy/DIP/ImageContainer.h>
-#include <buddy/LLM/TextContainer.h>
+#include <buddy/runtime/core/Container.h>
+#include <buddy/runtime/llm/TextContainer.h>
+#include <buddy/util/dip/ImageContainer.h>
+#include <buddy/util/dip/ImgContainer.h>
 #include <chrono>
 #include <cstddef>
 #include <filesystem>
@@ -305,10 +305,8 @@ int main() {
       stableDiffusionBuildDir + "/arg0_text_encoder.data";
   const std::string TextEncoderParamsDir2 =
       stableDiffusionBuildDir + "/arg1_text_encoder.data";
-  const std::string UnetParamsDir =
-      stableDiffusionBuildDir + "/arg0_unet.data";
-  const std::string VaeParamsDir =
-      stableDiffusionBuildDir + "/arg0_vae.data";
+  const std::string UnetParamsDir = stableDiffusionBuildDir + "/arg0_unet.data";
+  const std::string VaeParamsDir = stableDiffusionBuildDir + "/arg0_vae.data";
 
   // Get user message.
   std::string inputStr;

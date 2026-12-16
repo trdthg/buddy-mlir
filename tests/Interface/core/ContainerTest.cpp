@@ -20,7 +20,7 @@
 
 // RUN: buddy-container-test 2>&1 | FileCheck %s
 
-#include <buddy/Core/Container.h>
+#include <buddy/runtime/core/Container.h>
 #include <cstddef>
 #include <vector>
 

@@ -15,8 +15,8 @@
 //===----------------------------------------------------------------------===//
 
 #include <array>
-#include <buddy/Core/Container.h>
-#include <buddy/LLM/TextContainer.h>
+#include <buddy/runtime/core/Container.h>
+#include <buddy/runtime/llm/TextContainer.h>
 #include <chrono>
 #include <cstddef>
 #include <cstdio>

@@ -20,7 +20,7 @@
 
 // RUN: buddy-new-image-container-test-bmp 2>&1 | FileCheck %s
 
-#include <buddy/DIP/ImgContainer.h>
+#include <buddy/util/dip/ImgContainer.h>
 #include <cstdlib>
 #include <string>
 

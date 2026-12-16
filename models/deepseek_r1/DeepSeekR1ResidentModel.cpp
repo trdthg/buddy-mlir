@@ -16,12 +16,12 @@
 
 #include "buddy/runtime/models/DeepSeekR1ResidentModel.h"
 
-#include "buddy/Core/Container.h"
-#include "buddy/LLM/ChatTemplate.h"
-#include "buddy/LLM/DefaultChatTemplates.h"
-#include "buddy/LLM/TextContainer.h"
+#include "buddy/runtime/core/Container.h"
 #include "buddy/runtime/core/ModelError.h"
 #include "buddy/runtime/core/ModelManifest.h"
+#include "buddy/runtime/llm/ChatTemplate.h"
+#include "buddy/runtime/llm/DefaultChatTemplates.h"
+#include "buddy/runtime/llm/TextContainer.h"
 #include "buddy/runtime/llm/TextGeneration.h"
 #include "buddy/runtime/models/ModelSession.h"
 

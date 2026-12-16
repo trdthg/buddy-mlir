@@ -21,9 +21,9 @@
 #ifndef BUDDY_RUNTIME_LLM_INTERACTIVESESSION_H
 #define BUDDY_RUNTIME_LLM_INTERACTIVESESSION_H
 
-#include "buddy/Core/Container.h"
-#include "buddy/LLM/ConversationManager.h"
+#include "buddy/runtime/core/Container.h"
 #include "buddy/runtime/core/InferenceRunner.h"
+#include "buddy/runtime/llm/ConversationManager.h"
 #include "buddy/runtime/llm/Sampler.h"
 #include "buddy/runtime/llm/TextGeneration.h"
 

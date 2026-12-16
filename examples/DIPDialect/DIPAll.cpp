@@ -18,8 +18,8 @@
 //
 //===----------------------------------------------------------------------===//
 
-#include <buddy/DIP/DIP.h>
-#include <buddy/DIP/ImageContainer.h>
+#include <buddy/util/dip/DIP.h>
+#include <buddy/util/dip/ImageContainer.h>
 #include <opencv2/imgcodecs.hpp>
 
 int main() {

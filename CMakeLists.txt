@@ -106,7 +106,7 @@ set(BUDDY_BUILD_DIR ${CMAKE_BINARY_DIR})
 set(BUDDY_BINARY_DIR ${CMAKE_BINARY_DIR}/bin)
 
 set(BUDDY_EXAMPLES_DIR ${BUDDY_SOURCE_DIR}/examples)
-set(BUDDY_MLIR_INTERFACE_DIR ${BUDDY_SOURCE_DIR}/frontend/Interfaces)
+set(BUDDY_MLIR_INTERFACE_DIR ${BUDDY_SOURCE_DIR}/runtime/include ${BUDDY_SOURCE_DIR}/util/include)
 set(BUDDY_MIDEND_INCLUDE_DIR ${BUDDY_SOURCE_DIR}/midend/include)
 set(BUDDY_THIRDPARTY_INCLUDE_DIR ${BUDDY_SOURCE_DIR}/thirdparty/include)
 set(BUDDY_MLIR_PYTHON_PACKAGES_DIR ${BUDDY_BUILD_DIR}/python_packages)
@@ -268,7 +268,8 @@ include_directories(${CMAKE_CURRENT_BINARY_DIR}/midend/include)
 include_directories(${CMAKE_CURRENT_BINARY_DIR})
 include_directories(${BUDDY_SOURCE_DIR}/lib)
 include_directories(${BUDDY_THIRDPARTY_INCLUDE_DIR})
-include_directories(${BUDDY_SOURCE_DIR}/frontend/Interfaces)
+include_directories(${BUDDY_SOURCE_DIR}/runtime/include)
+include_directories(${BUDDY_SOURCE_DIR}/util/include)
 
 # Add MLIR and LLVM headers to the include path
 include_directories(${LLVM_INCLUDE_DIRS})
@@ -392,6 +393,7 @@ endif()
 #-------------------------------------------------------------------------------
 
 add_subdirectory(cmake)
+add_subdirectory(util)
 add_subdirectory(runtime)
 # Before models/: codegen (buddy_add_model) needs target python-package-buddy and
 # ${CMAKE_BINARY_DIR}/python_packages for import_model.py (buddy.compiler.*).

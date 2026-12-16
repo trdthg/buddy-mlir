@@ -17,12 +17,12 @@
 #include <algorithm>
 #include <array>
 #include <atomic>
-#include <buddy/Core/Container.h>
-#include <buddy/LLM/ChatTemplate.h>
-#include <buddy/LLM/ConversationManager.h>
-#include <buddy/LLM/DefaultChatTemplates.h>
-#include <buddy/LLM/TextContainer.h>
+#include <buddy/runtime/core/Container.h>
+#include <buddy/runtime/llm/ChatTemplate.h>
+#include <buddy/runtime/llm/ConversationManager.h>
+#include <buddy/runtime/llm/DefaultChatTemplates.h>
 #include <buddy/runtime/llm/Sampler.h>
+#include <buddy/runtime/llm/TextContainer.h>
 #include <chrono>
 #include <cmath>
 #include <csignal>

@@ -2,7 +2,7 @@
 BUDDY_OPT := ../../build/bin/buddy-opt
 BUDDY_TRANSLATE := ../../build/bin/buddy-translate
 BUDDY_LLC := ../../build/bin/buddy-llc
-INTERFACES:= ../../frontend/Interfaces
+INTERFACES:= ../../runtime/include
 
 mvin-mvout-lower:
 	@${BUDDY_OPT} ./mvin-mvout.mlir \

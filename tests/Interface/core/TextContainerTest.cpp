@@ -20,8 +20,8 @@
 
 // RUN: buddy-text-container-test 2>&1 | FileCheck %s
 
-#include <buddy/Core/Container.h>
-#include <buddy/LLM/TextContainer.h>
+#include <buddy/runtime/core/Container.h>
+#include <buddy/runtime/llm/TextContainer.h>
 #include <cstdlib>
 #include <string>
 

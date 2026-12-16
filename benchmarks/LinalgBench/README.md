@@ -3,7 +3,7 @@
 `LinalgBench` is a MLIR Linalg benchmark suite.
 Each file in `ops/` contains one Linalg kernel function.  The Python driver
 AOT-compiles each kernel and generates a small C++ host runner that uses
-buddy's existing `MemRef` container from `frontend/Interfaces/buddy/Core`.
+buddy's existing `MemRef` container from `runtime/include/buddy/runtime/core/Container.h`.
 The host runner initializes tensor inputs, times each kernel loop, and executes
 through:
 

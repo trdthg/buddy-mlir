@@ -3,7 +3,7 @@
 // Exposes qwen3vl_vision() with a flat float* ABI so a ctypes driver can call
 // the compiled vision encoder without dealing with the MLIR memref ABI.
 //===----------------------------------------------------------------------===//
-#include "buddy/Core/Container.h"
+#include "buddy/runtime/core/Container.h"
 #include <cstdint>
 #include <cstring>
 

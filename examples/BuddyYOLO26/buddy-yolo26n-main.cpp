@@ -15,9 +15,9 @@
 //===----------------------------------------------------------------------===//
 
 #include <algorithm>
-#include <buddy/Core/Container.h>
-#include <buddy/DIP/DIP.h>
-#include <buddy/DIP/ImgContainer.h>
+#include <buddy/runtime/core/Container.h>
+#include <buddy/util/dip/DIP.h>
+#include <buddy/util/dip/ImgContainer.h>
 #include <cctype>
 #include <chrono>
 #include <cmath>

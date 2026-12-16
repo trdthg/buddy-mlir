@@ -15,7 +15,7 @@
 //===----------------------------------------------------------------------===//
 
 #include "buddy/runtime/models/BgeM3Runtime.h"
-#include "buddy/Core/Container.h"
+#include "buddy/runtime/core/Container.h"
 #include "buddy/runtime/core/ModelManifest.h"
 #include "buddy/runtime/models/BgeM3Tokenizer.h"
 

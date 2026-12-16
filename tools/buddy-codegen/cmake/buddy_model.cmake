@@ -776,8 +776,8 @@ function(buddy_add_model)
   target_include_directories(${LIB_TARGET} PUBLIC
     "${GEN_DIR}"
     $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
-    $<BUILD_INTERFACE:${BUDDY_SOURCE_DIR}/frontend/Interfaces>
-    $<BUILD_INTERFACE:${BUDDY_BINARY_DIR}/frontend/Interfaces>
+    $<BUILD_INTERFACE:${BUDDY_SOURCE_DIR}/runtime/include>
+    $<BUILD_INTERFACE:${BUDDY_SOURCE_DIR}/util/include>
     $<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}/buddy-mlir>
   )
   target_compile_features(${LIB_TARGET} PUBLIC cxx_std_17)
@@ -970,7 +970,8 @@ function(buddy_add_model)
       add_custom_command(
         OUTPUT ${out}
         COMMAND ${CMAKE_CXX_COMPILER} -shared -fPIC -std=c++17 -O2
-                -I${BUDDY_SOURCE_DIR}/frontend/Interfaces
+                -I${BUDDY_SOURCE_DIR}/runtime/include
+                -I${BUDDY_SOURCE_DIR}/util/include
                 ${src} ${obj1} ${obj2} ${MDL_RVV_VLEN_OBJ}
                 -L${LLVM_LIBRARY_DIR} -lmlir_c_runner_utils -L${_Q_OMP} -lomp
                 -Wl,-rpath,${LLVM_LIBRARY_DIR} -Wl,-rpath,${_Q_OMP} -o ${out}

@@ -6,7 +6,7 @@ set(_WHISPER_RUNTIME_TEST_RAX
 add_library(buddy-whisper-runtime-fake-kernel MODULE FakeWhisperKernel.cpp)
 target_compile_features(buddy-whisper-runtime-fake-kernel PRIVATE cxx_std_17)
 target_include_directories(buddy-whisper-runtime-fake-kernel PRIVATE
-  "${BUDDY_SOURCE_DIR}/frontend/Interfaces")
+  "${BUDDY_SOURCE_DIR}/runtime/include")
 set_target_properties(buddy-whisper-runtime-fake-kernel PROPERTIES
   PREFIX ""
   OUTPUT_NAME "whisper-runtime-fake-kernel")

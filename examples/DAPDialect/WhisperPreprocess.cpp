@@ -18,7 +18,7 @@
 //
 //===----------------------------------------------------------------------===//
 
-#include <buddy/DAP/DAP.h>
+#include <buddy/util/dap/DAP.h>
 #include <chrono>
 #include <fstream>
 #include <iostream>

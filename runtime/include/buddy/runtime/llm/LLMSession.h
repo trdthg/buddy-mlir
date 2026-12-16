@@ -23,8 +23,8 @@
 #ifndef BUDDY_RUNTIME_LLM_LLMSESSION_H
 #define BUDDY_RUNTIME_LLM_LLMSESSION_H
 
-#include "buddy/Core/Container.h"
-#include "buddy/LLM/TextContainer.h"
+#include "buddy/runtime/core/Container.h"
+#include "buddy/runtime/llm/TextContainer.h"
 
 #include <string>
 #include <vector>

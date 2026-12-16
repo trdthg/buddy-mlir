@@ -21,7 +21,7 @@
 // RUN: buddy-audio-container-test 2>&1 | FileCheck %s
 
 #include "AudioFile.h"
-#include <buddy/DAP/AudioContainer.h>
+#include <buddy/util/dap/AudioContainer.h>
 #include <cstdlib>
 #include <iostream>
 #include <string>

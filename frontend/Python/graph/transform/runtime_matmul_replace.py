@@ -15,7 +15,7 @@
 # ===---------------------------------------------------------------------------
 #
 # Replace MatmulOp with the standard runtime ABI: buddy_matmul_f32
-# (MemRef<float,2> in buddy/Core/Container.h). Backends link one implementation
+# (MemRef<float,2> in buddy/runtime/core/Container.h). Backends link one implementation
 # (e.g. buddy_matmul_torq for TORQ-Tile).
 #
 # ===---------------------------------------------------------------------------

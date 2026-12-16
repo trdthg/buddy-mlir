@@ -26,17 +26,17 @@
 //===----------------------------------------------------------------------===//
 
 #include "buddy/runtime/models/DeepSeekR1Runner.h"
-#include "buddy/LLM/ChatTemplate.h"
-#include "buddy/LLM/ConversationManager.h"
-#include "buddy/LLM/DefaultChatTemplates.h"
-#include "buddy/LLM/TextContainer.h"
 #include "buddy/runtime/core/ModelManifest.h"
+#include "buddy/runtime/llm/ChatTemplate.h"
+#include "buddy/runtime/llm/ConversationManager.h"
+#include "buddy/runtime/llm/DefaultChatTemplates.h"
 #include "buddy/runtime/llm/InteractiveSession.h"
 #include "buddy/runtime/llm/Perplexity.h"
+#include "buddy/runtime/llm/TextContainer.h"
 #include "buddy/runtime/llm/TextGeneration.h"
 #include "buddy/runtime/models/ModelSession.h"
 
-#include "buddy/Core/Container.h"
+#include "buddy/runtime/core/Container.h"
 
 using buddy::Text;
 

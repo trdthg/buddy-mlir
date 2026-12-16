@@ -23,7 +23,7 @@
 //===----------------------------------------------------------------------===//
 
 #include "buddy/runtime/models/YoloV8Runner.h"
-#include "buddy/Core/Container.h"
+#include "buddy/runtime/core/Container.h"
 #include "buddy/runtime/core/ModelManifest.h"
 
 #define STB_IMAGE_IMPLEMENTATION

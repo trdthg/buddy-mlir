@@ -23,7 +23,7 @@
 //===----------------------------------------------------------------------===//
 
 #include "../kernels.h"
-#include <buddy/DIP/ImageContainer.h>
+#include <buddy/util/dip/ImageContainer.h>
 #include <iostream>
 #include <opencv2/imgcodecs.hpp>
 #include <time.h>

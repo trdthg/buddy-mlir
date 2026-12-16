@@ -14,8 +14,8 @@
 //
 //===----------------------------------------------------------------------===//
 
-#include <buddy/Core/Container.h>
-#include <buddy/LLM/TextContainer.h>
+#include <buddy/runtime/core/Container.h>
+#include <buddy/runtime/llm/TextContainer.h>
 #include <filesystem>
 #include <limits>
 #include <string>
@@ -47,7 +47,6 @@ void loadParameters(const std::string &floatParamPath,
   }
   floatParamFile.close();
 
-
   std::ifstream int64ParamFile(int64ParamPath, std::ios::in | std::ios::binary);
   if (!int64ParamFile.is_open()) {
     std::string errMsg = "Failed to open int64 param file: " +
@@ -72,8 +71,8 @@ int main() {
   std::string bertBuildDir = BERT_EXAMPLE_BUILD_PATH;
   MemRef<float, 1> arg0({109486854});
   MemRef<long long, 1> arg1({512});
-  loadParameters(bertBuildDir + "/arg0.data",
-                 bertBuildDir + "/arg1.data", arg0, arg1);
+  loadParameters(bertBuildDir + "/arg0.data", bertBuildDir + "/arg1.data", arg0,
+                 arg1);
 
   /// Get user message and build Text container.
   std::cout << "What sentence do you want to say to BERT?" << std::endl;
@@ -100,7 +99,7 @@ int main() {
 
   const auto inferenceEnd = std::chrono::high_resolution_clock::now();
   const std::chrono::duration<double, std::milli> inferenceTime =
-        inferenceEnd - inferenceStart;
+      inferenceEnd - inferenceStart;
   /// Find the selected emotion.
   int predict_label = -1;
   float max_logits = std::numeric_limits<float>::min();
@@ -119,8 +118,7 @@ int main() {
 
   /// Print the performance.
   std::cout << "\033[33;1m[Time] \033[0m";
-  std::cout << inferenceTime.count() << " ms"
-            << std::endl;
+  std::cout << inferenceTime.count() << " ms" << std::endl;
 
   return 0;
 }

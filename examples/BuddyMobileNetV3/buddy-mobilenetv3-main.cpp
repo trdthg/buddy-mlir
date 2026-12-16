@@ -14,9 +14,9 @@
 //
 //===----------------------------------------------------------------------===//
 
-#include <buddy/Core/Container.h>
-#include <buddy/DIP/DIP.h>
-#include <buddy/DIP/ImgContainer.h>
+#include <buddy/runtime/core/Container.h>
+#include <buddy/util/dip/DIP.h>
+#include <buddy/util/dip/ImgContainer.h>
 #include <chrono>
 #include <cmath>
 #include <cstdlib>
@@ -68,7 +68,6 @@ void loadParameters(const std::string &paramFilePath,
             << "s\n"
             << std::endl;
 }
-
 
 // Softmax function.
 void softmax(float *input, size_t size) {

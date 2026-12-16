@@ -15,7 +15,7 @@
 //===----------------------------------------------------------------------===//
 //
 // Standard buddy runtime matmul ABI:
-// MemRef<float, 2> from buddy/Core/Container.h.
+// MemRef<float, 2> from buddy/runtime/core/Container.h.
 // Graph lowering uses func name buddy_matmul_f32 with llvm.emit_c_interface
 // -> symbol _mlir_ciface_buddy_matmul_f32. Backends (e.g. TORQ-Tile) link one
 // implementation.
@@ -25,7 +25,7 @@
 #ifndef BUDDY_RUNTIME_MATMUL_H
 #define BUDDY_RUNTIME_MATMUL_H
 
-#include "buddy/Core/Container.h"
+#include "buddy/runtime/core/Container.h"
 
 #ifdef __cplusplus
 extern "C" {

@@ -18,7 +18,7 @@
 //
 //===----------------------------------------------------------------------===//
 
-#include <buddy/DAP/DAP.h>
+#include <buddy/util/dap/DAP.h>
 #include <chrono>
 #include <fstream>
 #include <iostream>
@@ -65,8 +65,7 @@ int main() {
   const std::chrono::duration<double, std::milli> loadTime =
       loadEnd - loadStart;
   printLogLabel();
-  std::cout << "RFFT time: " << (double)(loadTime.count()) / 1000
-            << "s\n"
+  std::cout << "RFFT time: " << (double)(loadTime.count()) / 1000 << "s\n"
             << std::endl;
 
   printResult(inputMemRef);

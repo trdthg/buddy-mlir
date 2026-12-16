@@ -7,7 +7,7 @@
 #include "buddy/runtime/models/ProteinGLMRunner.h"
 #include "buddy/runtime/core/ModelManifest.h"
 
-#include "buddy/Core/Container.h"
+#include "buddy/runtime/core/Container.h"
 
 #include <algorithm>
 #include <cctype>

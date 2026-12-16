@@ -20,8 +20,9 @@
 
 // RUN: buddy-lenet-run-test-cpu %s 2>&1 | FileCheck %s
 
-#include <buddy/Core/Container.h>
-#include <buddy/DIP/ImgContainer.h>
+#include <algorithm>
+#include <buddy/runtime/core/Container.h>
+#include <buddy/util/dip/ImgContainer.h>
 #include <chrono>
 #include <cmath>
 #include <cstdlib>
@@ -31,7 +32,6 @@
 #include <string>
 #include <utility>
 #include <vector>
-#include <algorithm>
 
 constexpr size_t ParamsSize = 44426;
 const std::string ImgName = "1-28*28.png";
@@ -46,7 +46,7 @@ static void printLogLabel() { std::cout << "\033[34;1m[Log] \033[0m"; }
 
 /// Load parameters into data container.
 static void loadParameters(const std::string &paramFilePath,
-                    MemRef<float, 1> &params) {
+                           MemRef<float, 1> &params) {
   const auto loadStart = std::chrono::high_resolution_clock::now();
   // Open the parameter file in binary mode.
   std::ifstream paramFile(paramFilePath, std::ios::in | std::ios::binary);
@@ -80,7 +80,7 @@ static void softmax(float *input, size_t size) {
   size_t i;
   double sum = 0.0;
   // Find the maximum value in the input array for numerical stability.
-  float* max_ptr = std::max_element(input, input+size);
+  float *max_ptr = std::max_element(input, input + size);
   float max_value = *max_ptr;
 
   // Calculate the sum of the exponentials of the input elements, normalized by
@@ -99,7 +99,7 @@ int main() {
   const std::string title = "LeNet Inference Powered by Buddy Compiler";
   std::cout << "\033[33;1m" << title << "\033[0m" << std::endl;
 
-  //Defines the number of categories
+  // Defines the number of categories
   const int KNumClass = 10;
 
   // Define the sizes of the output tensors.
@@ -125,7 +125,7 @@ int main() {
   softmax(out, KNumClass);
 
   // Find the classification and print the result.
-  auto maxIt = std::max_element(out, out+KNumClass);
+  auto maxIt = std::max_element(out, out + KNumClass);
   float maxVal = *maxIt;
   float maxIdx = std::distance(out, maxIt);
 

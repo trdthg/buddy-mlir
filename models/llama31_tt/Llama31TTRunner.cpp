@@ -16,8 +16,8 @@
 
 #include "buddy/runtime/models/Llama31TTRunner.h"
 
-#include "buddy/LLM/ChatTemplate.h"
 #include "buddy/runtime/core/ModelManifest.h"
+#include "buddy/runtime/llm/ChatTemplate.h"
 #include "buddy/runtime/llm/Sampler.h"
 
 #include "tt/runtime/runtime.h"

@@ -22,10 +22,10 @@
 //
 //===----------------------------------------------------------------------===//
 
-#include "buddy/DIP/imgcodecs/loadsave.h"
-#include <buddy/Core/Container.h>
-#include <buddy/DIP/DIP.h>
-#include <buddy/DIP/ImageContainer.h>
+#include "buddy/util/dip/imgcodecs/loadsave.h"
+#include <buddy/runtime/core/Container.h>
+#include <buddy/util/dip/DIP.h>
+#include <buddy/util/dip/ImageContainer.h>
 #include <iostream>
 #include <math.h>
 
@@ -40,7 +40,7 @@ bool testImplementation(int argc, char *argv[]) {
   // Define a Img with the output of Rotate2D.
   intptr_t sizes[2] = {output.getSizes()[0], output.getSizes()[1]};
 
-  Img<float, 2> outputImageRotate2D(output.getData(),sizes);
+  Img<float, 2> outputImageRotate2D(output.getData(), sizes);
 
   dip::imwrite(argv[2], outputImageRotate2D);
 

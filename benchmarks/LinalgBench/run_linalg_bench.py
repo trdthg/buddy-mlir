@@ -249,7 +249,7 @@ def build_runtime_runner(
     )
     if fresh_release:
         fresh_release = "\n" + fresh_release
-    return f"""#include "buddy/Core/Container.h"
+    return f"""#include "buddy/runtime/core/Container.h"
 #include "mlir/ExecutionEngine/CRunnerUtils.h"
 
 #include <algorithm>
@@ -574,7 +574,7 @@ def run_case(args: argparse.Namespace, op_file: Path) -> dict[str, str]:
             str(runner_cpp),
             str(so_file),
             "-I",
-            str(REPO / "frontend" / "Interfaces"),
+            str(REPO / "runtime" / "include"),
             "-I",
             str(REPO / "llvm" / "mlir" / "include"),
             "-I",

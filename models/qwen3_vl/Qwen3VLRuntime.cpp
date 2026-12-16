@@ -18,8 +18,8 @@
 
 #define STB_IMAGE_IMPLEMENTATION
 #include "ImagePreprocess.h"
-#include "buddy/LLM/TextContainer.h"
 #include "buddy/runtime/core/ModelManifest.h"
+#include "buddy/runtime/llm/TextContainer.h"
 
 #include <algorithm>
 #include <atomic>

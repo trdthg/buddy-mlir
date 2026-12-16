@@ -9,8 +9,6 @@ add_library(buddy_runtime_llm STATIC
 
 target_include_directories(buddy_runtime_llm PUBLIC
   ${BUDDY_SOURCE_DIR}/runtime/include
-  ${BUDDY_SOURCE_DIR}/frontend/Interfaces
-  ${BUDDY_BINARY_DIR}/frontend/Interfaces
 )
 
 target_link_libraries(buddy_runtime_llm PUBLIC

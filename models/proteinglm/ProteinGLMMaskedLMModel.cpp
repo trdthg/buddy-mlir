@@ -15,7 +15,7 @@
 //===----------------------------------------------------------------------===//
 
 #include "buddy/runtime/models/ProteinGLMMaskedLMModel.h"
-#include "buddy/Core/Container.h"
+#include "buddy/runtime/core/Container.h"
 #include "buddy/runtime/core/ModelError.h"
 #include "buddy/runtime/core/ModelManifest.h"
 

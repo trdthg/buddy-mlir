@@ -31,7 +31,7 @@
 // Both the text and image sides are pure C++, with no Python runtime
 // involved at all:
 //   - Text tokenization/detokenization: Text<size_t,2>::tokenizeQwen3VL /
-//     revertQwen3 in buddy/LLM/TextContainer.h.
+//     revertQwen3 in buddy/runtime/llm/TextContainer.h.
 //   - Image preprocessing: qwen3vl_image::preprocessImage in
 //     ImagePreprocess.h (stb_image decode + a Pillow-bicubic-matching
 //     resize + the Qwen2VL patch/merge reshape).
@@ -44,8 +44,8 @@
 //===----------------------------------------------------------------------===//
 
 #include "buddy/runtime/models/Qwen3VLRunner.h"
-#include "buddy/LLM/TextContainer.h"
 #include "buddy/runtime/core/ModelManifest.h"
+#include "buddy/runtime/llm/TextContainer.h"
 
 #define STB_IMAGE_IMPLEMENTATION
 #include "ImagePreprocess.h"

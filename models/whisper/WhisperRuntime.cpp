@@ -16,10 +16,10 @@
 
 #include "buddy/runtime/models/WhisperRuntime.h"
 
-#include "buddy/Core/Container.h"
-#include "buddy/DAP/DAP.h"
-#include "buddy/LLM/TextContainer.h"
+#include "buddy/runtime/core/Container.h"
 #include "buddy/runtime/core/ModelManifest.h"
+#include "buddy/runtime/llm/TextContainer.h"
+#include "buddy/util/dap/DAP.h"
 
 #include <algorithm>
 #include <cctype>

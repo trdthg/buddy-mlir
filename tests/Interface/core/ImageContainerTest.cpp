@@ -20,9 +20,9 @@
 
 // RUN: buddy-image-container-test 2>&1 | FileCheck %s
 
-#include "buddy/DIP/imgcodecs/loadsave.h"
-#include <buddy/Core/Container.h>
-#include <buddy/DIP/ImageContainer.h>
+#include "buddy/util/dip/imgcodecs/loadsave.h"
+#include <buddy/runtime/core/Container.h>
+#include <buddy/util/dip/ImageContainer.h>
 
 bool compare_flt(float a, float b) { return (std::abs(a - b) < FLT_EPSILON); }
 

@@ -5,7 +5,7 @@
 // sin, cmask, ds0, ds1, ds2) with weights as arg0; cos/sin/cmask are runtime
 // inputs.
 //===----------------------------------------------------------------------===//
-#include "buddy/Core/Container.h"
+#include "buddy/runtime/core/Container.h"
 #include <cstdint>
 #include <cstring>
 

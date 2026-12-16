@@ -16,8 +16,8 @@
 
 #include "buddy/runtime/models/Llama31TTExecution.h"
 
-#include "buddy/LLM/ChatTemplate.h"
 #include "buddy/runtime/core/ModelManifest.h"
+#include "buddy/runtime/llm/ChatTemplate.h"
 
 #include "llvm/Support/Error.h"
 #include "llvm/Support/JSON.h"

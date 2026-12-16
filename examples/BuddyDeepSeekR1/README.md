@@ -140,7 +140,7 @@ $ ./bin/buddy-deepseek-r1-cli --interactive --no-stats
   Assistant/think/newline suffix. The text encoding rules are unchanged.
 
 For C++ callers, `Text::tokenizeDeepSeekR1()` only tokenizes text. Include
-`buddy/LLM/DefaultChatTemplates.h` and call `applyDefaultDeepSeekR1Template()`
+`buddy/runtime/llm/DefaultChatTemplates.h` and call `applyDefaultDeepSeekR1Template()`
 after tokenization when the default template is required.
 Both functions throw `std::length_error` before writing past the token capacity;
 the default template requires space for five additional tokens.

@@ -18,7 +18,7 @@
 // RUN:   %S/../../../examples/BuddyDeepSeekR1/vocab.txt \
 // RUN:   %S/Inputs/legacy-generation 2>&1 | FileCheck %s
 
-#include <buddy/LLM/DefaultChatTemplates.h>
+#include <buddy/runtime/llm/DefaultChatTemplates.h>
 #include <buddy/runtime/llm/TextGeneration.h>
 
 #include <cmath>

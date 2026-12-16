@@ -22,10 +22,10 @@
 //
 //===----------------------------------------------------------------------===//
 
-#include "buddy/DIP/imgcodecs/loadsave.h"
-#include <buddy/Core/Container.h>
-#include <buddy/DIP/DIP.h>
-#include <buddy/DIP/ImageContainer.h>
+#include "buddy/util/dip/imgcodecs/loadsave.h"
+#include <buddy/runtime/core/Container.h>
+#include <buddy/util/dip/DIP.h>
+#include <buddy/util/dip/ImageContainer.h>
 #include <iostream>
 #include <math.h>
 

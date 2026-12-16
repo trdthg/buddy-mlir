@@ -277,7 +277,7 @@ def build_deepseek(args: argparse.Namespace, case_dir: Path) -> Path:
             str(DEEPSEEK_BENCH / "deepseek-r1-bench.cpp"),
             *(str(obj) for _, obj, _ in objects),
             "-I",
-            str(ROOT / "frontend" / "Interfaces"),
+            str(ROOT / "runtime" / "include"),
             "-I",
             str(ROOT / "llvm" / "mlir" / "include"),
             "-I",

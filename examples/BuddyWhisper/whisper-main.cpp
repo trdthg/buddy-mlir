@@ -18,9 +18,9 @@
 //
 // ------------------------------------------------------------------------===//
 
-#include <buddy/Core/Container.h>
-#include <buddy/DAP/DAP.h>
-#include <buddy/LLM/TextContainer.h>
+#include <buddy/runtime/core/Container.h>
+#include <buddy/runtime/llm/TextContainer.h>
+#include <buddy/util/dap/DAP.h>
 #include <chrono>
 #include <cmath>
 #include <cstddef>
@@ -117,8 +117,8 @@ int main() {
   /// Define directories of vacabulary and parameter file.
   std::string whisperDir = WHISPER_EXAMPLE_PATH;
   std::string whisperBuildDir = WHISPER_EXAMPLE_BUILD_PATH;
-  const std::string vocabDir =  whisperDir + "/vocab.txt";
-  const std::string paramsDir =  whisperBuildDir + "/arg0.data";
+  const std::string vocabDir = whisperDir + "/vocab.txt";
+  const std::string paramsDir = whisperBuildDir + "/arg0.data";
 
   /// Initialize data containers
   //  - Result container

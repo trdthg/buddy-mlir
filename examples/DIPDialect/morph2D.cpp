@@ -23,9 +23,9 @@
 #include <opencv2/opencv.hpp>
 
 #include "../kernels.h"
-#include <buddy/Core/Container.h>
-#include <buddy/DIP/DIP.h>
-#include <buddy/DIP/ImageContainer.h>
+#include <buddy/runtime/core/Container.h>
+#include <buddy/util/dip/DIP.h>
+#include <buddy/util/dip/ImageContainer.h>
 #include <iostream>
 #include <time.h>
 
