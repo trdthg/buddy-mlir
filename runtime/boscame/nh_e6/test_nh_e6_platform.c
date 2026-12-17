@@ -19,7 +19,7 @@
 // Host-side test for the NH/E6 platform module.
 //
 // The test redirects the SYSCTRL/mailbox MMIO to an in-memory fake register
-// file, redirects the common/uart register block to a fake and captures every
+// file, redirects the UART register block to a fake and captures every
 // character the driver emits, then includes uart.c and nh_e6_platform.c
 // directly.  The exact flow that runs on the board is therefore exercised on
 // the host: the same register offsets and write order, the same order

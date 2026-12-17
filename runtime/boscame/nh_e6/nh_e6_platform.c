@@ -23,8 +23,8 @@
 // test can predefine them (before including this file) to drive an in-memory
 // fake register file, so the exact flow that runs on the board -- register
 // offsets, PMP/satp setup order, CSR 0xbc0 policy values, write order, verdict
-// mapping and message text -- is exercised on the host.  The UART is the
-// common/uart driver; only the NH flow calls it.
+// mapping and message text -- is exercised on the host.  The UART comes from
+// the uart/ directory; only the NH flow calls it.
 //
 // This file is intentionally free of application knowledge: it never mentions
 // matrix sizes or application diagnostic fields.  The application supplies

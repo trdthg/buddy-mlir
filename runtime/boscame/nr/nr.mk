@@ -1,4 +1,4 @@
-# Include common/toolchain.mk first (or provide RISCV_CC explicitly).
+# Include ../toolchain.mk first (or provide RISCV_CC explicitly).
 NR_DIR := $(patsubst %/,%,$(dir $(lastword $(MAKEFILE_LIST))))
 NR_BUILD_DIR ?= build/nr
 NR_LINKER_SCRIPT := $(NR_DIR)/nr.ld

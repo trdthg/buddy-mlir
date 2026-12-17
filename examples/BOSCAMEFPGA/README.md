@@ -5,7 +5,6 @@ upload/run, and links into runtime and compiler docs.
 
 ```text
 BOSCAMEFPGA/
-├── common/          # Shared UART, CRT, C runtime, toolchain.mk
 ├── hello/           # NH single-hart UART bring-up (start here)
 ├── layernorm_197x768/
 ├── matmul_i8_*/
@@ -15,7 +14,6 @@ BOSCAMEFPGA/
 
 | Path | Role |
 | --- | --- |
-| [`common/`](common/) | Shared platform sources |
 | [`hello/`](hello/) | First working board example (NH UART only) |
 | [`tools/`](tools/) | `fpga_run.py` / `fpga_remote.py` and audit/sim scripts |
 | [`../../runtime/boscame/`](../../runtime/boscame/README.md) | Bare-metal / NH-E6 / NR runtime |
@@ -34,11 +32,12 @@ Host-side dialect demos:
 | [`matmul_i8_*`](./) | Contract backend | Same handoff pattern |
 
 Add new operators as sibling directories with their own short README for build
-and PASS criteria. Shared build/run stays in `common/` and `tools/`.
+and PASS criteria. Shared firmware stays in [`runtime/boscame/`](../../runtime/boscame/README.md);
+shared build/run stays in `tools/`.
 
 ## Build notes
 
-Toolchain selection is in [`common/toolchain.mk`](common/toolchain.mk)
+Toolchain selection is in [`runtime/boscame/toolchain.mk`](../../runtime/boscame/toolchain.mk)
 (`llvm/build/bin` when present, else `PATH`). Override with `LLVM_BIN=...` or
 `RISCV_CC` / `RISCV_LD` / `RISCV_OBJCOPY`. Run `make clean` after changing the
 toolchain.

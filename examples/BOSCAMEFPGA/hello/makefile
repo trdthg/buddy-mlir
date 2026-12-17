@@ -15,22 +15,22 @@
 # ===---------------------------------------------------------------------------
 #
 # NH single-hart Hello World for RAV0.5 / NR.
-# hello.c + common UART/CRT/runtime -> RISC-V objects -> hello.elf ->
+# hello.c + runtime/boscame UART/CRT/runtime -> RISC-V objects -> hello.elf ->
 # hello.bin (raw, not padded). The server's make uv_runN pads to 64-byte
-# DDR beats before loading. Tools come from ../common/toolchain.mk.
+# DDR beats before loading. Tools come from ../../../runtime/boscame/toolchain.mk.
 #
 # ===---------------------------------------------------------------------------
 
 .PHONY: all clean dump help size
 .DELETE_ON_ERROR:
 
-# Shared platform: toolchain.mk, uart/, runtime/ (crt_uart.S, bare_runtime).
-COMMON          := ../common
-include $(COMMON)/toolchain.mk
+# Shared firmware: toolchain.mk, uart/, runtime/ (crt_uart.S, bare_runtime).
+BOSCAME_RUNTIME := ../../../runtime/boscame
+include $(BOSCAME_RUNTIME)/toolchain.mk
 
-UART_DIR        := $(COMMON)/uart
-RUNTIME_DIR     := $(COMMON)/runtime
-COMMON_RUNTIME  := $(RUNTIME_DIR)/bare_runtime.c
+UART_DIR        := $(BOSCAME_RUNTIME)/uart
+RUNTIME_DIR     := $(BOSCAME_RUNTIME)/runtime
+BARE_RUNTIME    := $(RUNTIME_DIR)/bare_runtime.c
 LD_SCRIPT       := platform/hello_nr.ld
 # Single-hart CRT: clear BSS, jump to C _init. Not the dual-core NR CRT
 # (nanhu_main / _ra_init); hello does not start RA.
@@ -40,11 +40,12 @@ UART_C          := $(UART_DIR)/uart.c
 SRC             := hello.c
 BUILD_DIR       := build
 BIN             := $(BUILD_DIR)/hello.bin
-OBJECTS         := $(addprefix $(BUILD_DIR)/,crt_uart.o hello.o bare_runtime.o uart.o)
+OBJECTS         := $(addprefix $(BUILD_DIR)/,crt_uart.o hello.o bare_runtime.o \
+                     bare_runtime_memory.o uart.o)
 
 # rv64gc + lp64d: matches crt_uart.S RV64 / FPU bring-up.
 # -nostdlib -ffreestanding: no libc. medany for 0x80000000.
-# UART_* are passed into bare_runtime.c; uart.c currently ignores them.
+# UART_FREQ_HZ/UART_BAUD pick the UART divisor in runtime/boscame/uart/uart.c.
 RISCV_CFLAGS    := -march=rv64gc -mabi=lp64d -mcmodel=medany -nostdlib \
                    -fno-builtin -ffreestanding -fno-pie -O2 \
                    -ffunction-sections -fdata-sections -MMD -MP \
@@ -56,7 +57,11 @@ all: $(BIN)
 $(BUILD_DIR)/hello.o: $(SRC) $(MAKEFILE_LIST) | $(BUILD_DIR)
 	$(RISCV_CC) $(RISCV_CFLAGS) -c $< -o $@
 
-$(BUILD_DIR)/bare_runtime.o: $(COMMON_RUNTIME) $(MAKEFILE_LIST) | $(BUILD_DIR)
+$(BUILD_DIR)/bare_runtime.o: $(BARE_RUNTIME) $(MAKEFILE_LIST) | $(BUILD_DIR)
+	$(RISCV_CC) $(RISCV_CFLAGS) -c $< -o $@
+
+$(BUILD_DIR)/bare_runtime_memory.o: $(RUNTIME_DIR)/bare_runtime_memory.c \
+                                $(MAKEFILE_LIST) | $(BUILD_DIR)
 	$(RISCV_CC) $(RISCV_CFLAGS) -c $< -o $@
 
 $(BUILD_DIR)/crt_uart.o: $(CRT_S) $(MAKEFILE_LIST) | $(BUILD_DIR)

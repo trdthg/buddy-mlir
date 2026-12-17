@@ -42,7 +42,7 @@
 //   0x50000160          patch6 progress mailbox (NH clears it before release,
 //                       E6 publishes markers, the terminal value is relayed
 //                       here for the VCS completion protocol)
-// The UART is the common/uart driver at 0x310b0000; only NH accesses it.
+// The UART comes from the uart/ directory at 0x310b0000; only NH accesses it.
 //
 // E6 also installs the delivered reference's seven TOR PMP entries and bare
 // `satp` in `nh_e6_platform_init()`.  SPM/DMA addresses come from

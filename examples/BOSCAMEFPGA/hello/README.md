@@ -23,7 +23,7 @@ make all size
 
 This writes `build/hello.bin` (raw, not padded; also `build/hello.elf`).
 Toolchain overrides are documented in
-[`../common/README.md`](../common/README.md).
+[`runtime/boscame/README.md`](../../../runtime/boscame/README.md).
 
 ### Run on the FPGA
 
@@ -71,8 +71,8 @@ hello/
 
 | File | Role |
 | --- | --- |
-| [`hello.c`](hello.c) | Overrides the `bare_runtime_*` hooks and prints the banner, `Hello, World!`, and the hex value of `40 + 2`. RA is not started. UART and CRT come from [`../common`](../common/README.md). |
-| [`makefile`](makefile) | `hello.c` → RISC-V objects → `build/hello.elf` → `build/hello.bin` (raw, not padded). `make dump` disassembles; `make size` reports the image size. Includes [`../common/toolchain.mk`](../common/toolchain.mk). |
+| [`hello.c`](hello.c) | Overrides the `bare_runtime_*` hooks and prints the banner, `Hello, World!`, and the hex value of `40 + 2`. RA is not started. UART, CRT and the bare runtime come from [`runtime/boscame`](../../../runtime/boscame/README.md). |
+| [`makefile`](makefile) | `hello.c` → RISC-V objects → `build/hello.elf` → `build/hello.bin` (raw, not padded). `make dump` disassembles; `make size` reports the image size. Includes [`runtime/boscame/toolchain.mk`](../../../runtime/boscame/toolchain.mk). |
 | [`platform/hello_nr.ld`](platform/hello_nr.ld) | Entry `0x80000000` (`nanhu_xilinx.i_ddr[0]`), BSS / TBSS bounds, 1 MiB stack. RA is not started; there is no NH-to-RA mailbox. |
 | `build/hello.elf`, `build/hello.bin` | Build outputs, not committed. The server `uv_run5` 64-byte-pads the `.bin` before loading. |
 
